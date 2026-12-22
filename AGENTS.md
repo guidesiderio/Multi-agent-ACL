@@ -17,8 +17,7 @@ Exemplo de estudo com LangChain: um agente principal delega buscas na web a dois
 - Os módulos da raiz (`agents.py`, `tools.py`, `models.py`) não fazem parte do pacote em `src/`. Rode os comandos na raiz e não instale `openai-agents`, que também usa o nome `agents`.
 - Para trocar o modelo, altere `models.py` e `MODEL_NAME` em `app.py`. O segundo só muda o texto da tela.
 - Um cliente novo em cache precisa entrar em `reset_agent_clients()`; senão, "Refresh agent clients" mantém a chave antiga.
-- A dependência `tavily` não é o SDK oficial, que se chama `tavily-python`. Os dois instalam o módulo `tavily`, então não mantenha ambos.
-- `.streamlit/secrets.toml` é lido pelo app, mas não está no `.gitignore`. Não o adicione a um commit.
+- Sem `TAVILY_API_KEY`, o `TavilyClient()` do `tavily-python` não dá erro: ele busca em modo sem chave, com limite da Tavily. A interface web bloqueia o botão nesse caso, mas `main.py` não confere a chave.
 
 ## Publicação
 
