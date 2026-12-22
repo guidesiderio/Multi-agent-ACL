@@ -1,10 +1,10 @@
 [project]
 name = "multi-agent-acl"
 version = "0.1.0"
-description = "Add your description here"
+description = "Planejador de casamentos multiagente com LangChain, busca na web pela Tavily e interface em Streamlit"
 readme = "README.md"
 authors = [
-    { name = "guidesiderio", email = "guilhermedesiderio23@gmail.com" }
+    { name = "guidesiderio" }
 ]
 requires-python = ">=3.12"
 dependencies = [
