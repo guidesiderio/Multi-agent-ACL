@@ -38,11 +38,15 @@ Para usar no terminal:
 uv run python main.py
 ```
 
-O script pede os requisitos do casamento, mostra cada etapa no log e imprime a resposta. Aqui o formato do plano depende do que você escrever, porque a lista de seções pedidas só existe na interface web.
+O script confere as duas chaves e para com erro se faltar alguma. Depois, pede os requisitos do casamento, mostra cada etapa no log e imprime a resposta. Aqui o formato do plano depende do que você escrever, porque a lista de seções pedidas só existe na interface web.
 
 ## Testes
 
-O projeto ainda não tem testes automatizados.
+```bash
+uv run pytest
+```
+
+Os testes não usam rede, `.env` nem chaves reais.
 
 ## Limitações
 

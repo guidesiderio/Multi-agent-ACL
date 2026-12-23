@@ -8,16 +8,16 @@ Exemplo de estudo com LangChain: um agente principal delega buscas na web a dois
 - Interface web: `uv run streamlit run app.py`
 - Terminal: `uv run python main.py`
 - Formatação: `uvx ruff format --check --line-length 100 .` (o repositório não tem configuração do Ruff; sem a opção, ele usa 88 colunas e reformata arquivos que já estão certos)
-- Não há testes automatizados. Gerar um plano gasta cota paga da OpenAI e da Tavily; para conferir só a interface, use `streamlit.testing.v1.AppTest` sem clicar em "Generate wedding plan".
+- Testes: `uv run pytest` (sem rede, sem `.env` e sem chave real)
+- Gerar um plano gasta cota paga da OpenAI e da Tavily; para conferir só a interface, use `streamlit.testing.v1.AppTest` sem clicar em "Generate wedding plan".
 
 ## Armadilhas
 
 - `uv run multi-agent-acl` só imprime uma saudação: é o modelo gerado pelo uv, não o aplicativo.
-- Não importe `main.py`: ele roda no nível do módulo, chama `input()` e depois a API.
 - Os módulos da raiz (`agents.py`, `tools.py`, `models.py`) não fazem parte do pacote em `src/`. Rode os comandos na raiz e não instale `openai-agents`, que também usa o nome `agents`.
 - Para trocar o modelo, altere `models.py` e `MODEL_NAME` em `app.py`. O segundo só muda o texto da tela.
 - Um cliente novo em cache precisa entrar em `reset_agent_clients()`; senão, "Refresh agent clients" mantém a chave antiga.
-- Sem `TAVILY_API_KEY`, o `TavilyClient()` do `tavily-python` não dá erro: ele busca em modo sem chave, com limite da Tavily. A interface web bloqueia o botão nesse caso, mas `main.py` não confere a chave.
+- Sem `TAVILY_API_KEY`, o `TavilyClient()` do `tavily-python` não dá erro: ele busca em modo sem chave, com limite da Tavily. A interface web bloqueia o botão nesse caso, e `main.py` sai com erro antes de pedir o briefing.
 
 ## Publicação
 
